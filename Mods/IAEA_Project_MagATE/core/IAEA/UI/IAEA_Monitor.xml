@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="IAEAMonitor">
+  <Instance Name="IAEAPlayerRow">
+    <Grid ID="RowRoot" Size="600,126" Style="Grid9DetailFive" ConsumeMouse="0">
+      <Stack ID="RowStack" StackGrowth="Down" Offset="12,8" Size="576,110">
+        <Label ID="PlayerName" Style="BaseFontBold" String="-"/>
+        <Label ID="StatusLine" Style="BaseFont" String="-"/>
+        <Label ID="FissionLine" Style="BaseFont" String="-"/>
+        <Label ID="WeaponLine" Style="BaseFont" String="-"/>
+        <Label ID="SanctionLine" Style="BaseFont" String="-"/>
+      </Stack>
+    </Grid>
+  </Instance>
+
+  <Container ID="IAEAHudContainer" Anchor="L,T" Offset="80,80" Size="740,154" Hidden="0" ConsumeMouse="1">
+    <Grid ID="HudBackground" Size="740,154" Style="Grid9DetailFive" ConsumeMouse="1"/>
+    <Stack ID="HudStack" StackGrowth="Down" Offset="12,10" Size="716,132">
+      <GridButton ID="HudToggleButton" Style="RoundedButton" String="!!! ☢ МАГАТЭ ☢ !!!   НАЖМИ ИЛИ F8" Size="700,38" ToolTip="Открыть/закрыть панель МАГАТЭ"/>
+      <Label ID="HudAlertLabel" Style="BaseFontBold" String="МАГАТЭ: HUD АКТИВЕН" Size="700,28"/>
+      <Label ID="HudSanctionLabel" Style="BaseFont" String="Санкции: нет данных" Size="700,26"/>
+      <Stack ID="HudResourceStack" StackGrowth="Right" Size="700,34">
+        <GridButton ID="HudGoldButton" Style="RoundedButton" String="☢ Золото: ОМП 0 | МАГАТЭ 0" Size="360,30" ToolTip="Золото: удержание ОМП и санкции МАГАТЭ"/>
+        <GridButton ID="HudInfluenceButton" Style="RoundedButton" String="☢ Влияние: 0/ход" Size="260,30" ToolTip="Мировое влияние: бонусы и штрафы МАГАТЭ"/>
+      </Stack>
+    </Stack>
+  </Container>
+
+  <Container ID="FallbackButtonContainer" Anchor="L,T" Offset="80,242" Size="270,44" Hidden="0" ConsumeMouse="1">
+    <GridButton ID="FallbackIAEAButton" Style="RoundedButton" String="☢ ОТКРЫТЬ МАГАТЭ" Size="260,40" ToolTip="Открыть глобальный ядерный мониторинг МАГАТЭ"/>
+  </Container>
+
+  <Container ID="IAEAPanel" Anchor="L,T" Offset="80,296" Size="690,690" Hidden="0" ConsumeMouse="1">
+    <Grid ID="PanelBackground" Size="690,690" Style="Grid9DetailFive" ConsumeMouse="1"/>
+    <Stack ID="PanelStack" StackGrowth="Down" Offset="18,14" Size="654,662">
+      <Stack ID="HeaderStack" StackGrowth="Right" Size="654,38">
+        <Label ID="PanelTitle" Style="SubTitle" String="☢ МАГАТЭ — глобальный ядерный мониторинг" Size="585,36"/>
+        <GridButton ID="CloseButton" Style="RoundedButton" String="X" Size="46,34" ToolTip="Скрыть панель"/>
+      </Stack>
+      <Label ID="SummaryLabel" Style="BaseFont" String="Данных пока нет." Size="650,36"/>
+      <Label ID="LocalSanctionLabel" Style="BaseFontBold" String="Санкции игрока: нет" Size="650,48" ToolTip="Сколько МАГАТЭ списывает/добавляет за ход."/>
+      <Label ID="LastAlertLabel" Style="BaseFont" String="Последнее сообщение МАГАТЭ: нет" Size="650,54"/>
+      <Grid ID="DividerOne" Size="650,2" Style="Divider"/>
+      <ScrollPanel ID="ScrollPanel" Size="654,480" AutoScrollBar="1">
+        <Stack ID="PlayerStack" StackGrowth="Down" Size="620,auto"/>
+      </ScrollPanel>
+      <Grid ID="DividerTwo" Size="650,2" Style="Divider"/>
+      <Stack ID="FooterStack" StackGrowth="Right" Size="650,36">
+        <GridButton ID="RefreshButton" Style="RoundedButton" String="Обновить" Size="150,32" ToolTip="Обновить данные панели"/>
+        <Label ID="HotkeyLabel" Style="BaseFont" String="F8 — открыть/закрыть. Панель специально открыта по умолчанию." Size="480,32"/>
+      </Stack>
+    </Stack>
+  </Container>
+</Context>

@@ -1,0 +1,869 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="b6b2fe92-4f5d-43b2-9bbf-1d2f3f64a7cc" version="20">
+  <Properties>
+    <Name>IAEA Project: Nuclear Sanctions + RHAI</Name>
+    Debug build. RHAI base plus IAEA monitoring panel and full 6-level nuclear escalation auto-test sequence. For testing only, not for normal gameplay.
+    <Teaser>IAEA nuclear crisis and sanctions system for Civilization VI.</Teaser>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <Authors>RomanHoliday, WildW, John (Thanks so much for fixing the Anarchy bug!) and Slothoth!</Authors>
+    <SpecialThanks>The AI Mod Special Patrons: Listopadek, Slothoth, Gargamellor, Bailee, Olly, Nuworm, Mat, Ptfpsu5018, CataHula!, Rebel Scum, Randy, Spooky Dazzler, Sascha5132, Seyed and twoDarkMessiah for Helping me Spend Months on this mod!!![NEWLINE]German Translations: Onyxum. Thanks very much! </SpecialThanks>
+    <CompatibleVersions>2.0</CompatibleVersions>
+  </Properties>
+  <ActionCriteria>
+    <Criteria id="Expansion1">
+      <GameCoreInUse>Expansion1</GameCoreInUse>
+    </Criteria>
+    <Criteria id="Expansion2">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+    </Criteria>
+    <Criteria id="DLC_Poland">
+      <LeaderPlayable>Players:StandardPlayers::LEADER_JADWIGA,Players:Expansion1_Players::LEADER_JADWIGA,Players:Expansion2_Players::LEADER_JADWIGA</LeaderPlayable>
+    </Criteria>
+    <Criteria id="DLC_Australia">
+      <LeaderPlayable>Players:StandardPlayers::LEADER_JOHN_CURTIN,Players:Expansion1_Players::LEADER_JOHN_CURTIN,Players:Expansion2_Players::LEADER_JOHN_CURTIN</LeaderPlayable>
+    </Criteria>
+    <Criteria id="DLC_MacedoniaPersia">
+      <LeaderPlayable>Players:StandardPlayers::LEADER_ALEXANDER,Players:Expansion1_Players::LEADER_ALEXANDER,Players:Expansion2_Players::LEADER_ALEXANDER</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_CYRUS,Players:Expansion1_Players::LEADER_CYRUS,Players:Expansion2_Players::LEADER_CYRUS</LeaderPlayable>
+    </Criteria>
+    <Criteria id="DLC_MacedoniaPersiaChanges">
+      <ModInUse>E2749E9A-8056-45CD-901B-C368C8E83DEB</ModInUse>
+    </Criteria>
+    <Criteria id="DLC_Nubia">
+      <LeaderPlayable>Players:StandardPlayers::LEADER_AMANITORE,StandardPlayers::LEADER_AMANITORE,Players:Expansion1_Players::LEADER_AMANITORE,Players:Expansion2_Players::LEADER_AMANITORE</LeaderPlayable>
+    </Criteria>
+    <Criteria id="DLC_IndonesiaKhmer">
+      <LeaderPlayable>Players:StandardPlayers::LEADER_GITARJA,Players:StandardPlayers::LEADER_JAYAVARMAN,StandardPlayers::LEADER_GITARJA,StandardPlayers::LEADER_JAYAVARMAN,Players:Expansion1_Players::LEADER_GITARJA,Players:Expansion1_Players::LEADER_JAYAVARMAN,Players:Expansion2_Players::LEADER_GITARJA,Players:Expansion2_Players::LEADER_JAYAVARMAN</LeaderPlayable>
+    </Criteria>
+    <Criteria id="Expansion1Leaders">
+      <LeaderPlayable>Players:Expansion1_Players::LEADER_CHANDRAGUPTA,Players:Expansion1_Players::LEADER_GENGHIS_KHAN,Players:Expansion1_Players::LEADER_LAUTARO,Players:Expansion1_Players::LEADER_POUNDMAKER,Players:Expansion1_Players::LEADER_ROBERT_THE_BRUCE,Players:Expansion1_Players::LEADER_SEONDEOK,Players:Expansion1_Players::LEADER_SHAKA,Players:Expansion1_Players::LEADER_TAMAR,Players:Expansion1_Players::LEADER_WILHELMINA,Players:Expansion2_Players::LEADER_CHANDRAGUPTA,Players:Expansion2_Players::LEADER_GENGHIS_KHAN,Players:Expansion2_Players::LEADER_LAUTARO,Players:Expansion2_Players::LEADER_POUNDMAKER,Players:Expansion2_Players::LEADER_ROBERT_THE_BRUCE,Players:Expansion2_Players::LEADER_SEONDEOK,Players:Expansion2_Players::LEADER_SHAKA,Players:Expansion2_Players::LEADER_TAMAR,Players:Expansion2_Players::LEADER_WILHELMINA</LeaderPlayable>
+    </Criteria>
+    <Criteria id="Expansion2Leaders">
+      <LeaderPlayable>Players:Expansion2_Players::LEADER_DIDO,Players:Expansion2_Players::LEADER_ELEANOR_ENGLAND,Players:Expansion2_Players::LEADER_ELEANOR_FRANCE,Players:Expansion2_Players::LEADER_KRISTINA,Players:Expansion2_Players::LEADER_KUPE,Players:Expansion2_Players::LEADER_LAURIER,Players:Expansion2_Players::LEADER_MANSA_MUSA,Players:Expansion2_Players::LEADER_MATTHIAS_CORVINUS,Players:Expansion2_Players::LEADER_PACHACUTI,Players:Expansion2_Players::LEADER_SULEIMAN</LeaderPlayable>
+    </Criteria>
+    <Criteria id="Expansion1Gameplay">
+      <GameCoreInUse>Expansion1</GameCoreInUse>
+    </Criteria>
+    <Criteria id="Expansion2Gameplay">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+    </Criteria>
+    <Criteria id="NewFrontierPassLeaders">
+      <LeaderPlayable>Players:StandardPlayers::LEADER_SIMON_BOLIVAR,Players:StandardPlayers::LEADER_LADY_SIX_SKY,StandardPlayers::LEADER_SIMON_BOLIVAR,StandardPlayers::LEADER_LADY_SIX_SKY,Players:Expansion1_Players::LEADER_SIMON_BOLIVAR,Players:Expansion1_Players::LEADER_LADY_SIX_SKY,Players:Expansion2_Players::LEADER_SIMON_BOLIVAR,Players:Expansion2_Players::LEADER_LADY_SIX_SKY</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_MENELIK,StandardPlayers::LEADER_MENELIK,Players:Expansion1_Players::LEADER_MENELIK,Players:Expansion2_Players::LEADER_MENELIK</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_CATHERINE_DE_MEDICI_ALT,StandardPlayers::LEADER_CATHERINE_DE_MEDICI_ALT,Players:Expansion1_Players::LEADER_CATHERINE_DE_MEDICI_ALT,Players:Expansion2_Players::LEADER_CATHERINE_DE_MEDICI_ALT</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_T_ROOSEVELT_ROUGHRIDER,StandardPlayers::LEADER_T_ROOSEVELT_ROUGHRIDER,Players:Expansion1_Players::LEADER_T_ROOSEVELT_ROUGHRIDER,Players:Expansion2_Players::LEADER_T_ROOSEVELT_ROUGHRIDER</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_BASIL,StandardPlayers::LEADER_BASIL,Players:Expansion1_Players::LEADER_BASIL,Players:Expansion2_Players::LEADER_BASIL</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_AMBIORIX,StandardPlayers::LEADER_AMBIORIX,Players:Expansion1_Players::LEADER_AMBIORIX,Players:Expansion2_Players::LEADER_AMBIORIX</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_HAMMURABI,StandardPlayers::LEADER_HAMMURABI,Players:Expansion1_Players::LEADER_HAMMURABI,Players:Expansion2_Players::LEADER_HAMMURABI</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_LADY_TRIEU,Players:Expansion1_Players::LEADER_LADY_TRIEU,Players:Expansion2_Players::LEADER_LADY_TRIEU</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_KUBLAI_KHAN_CHINA,Players:Expansion1_Players::LEADER_KUBLAI_KHAN_CHINA,Players:Expansion2_Players::LEADER_KUBLAI_KHAN_CHINA</LeaderPlayable>
+      <LeaderPlayable>Players:Expansion1_Players::LEADER_KUBLAI_KHAN_MONGOLIA,Players:Expansion2_Players::LEADER_KUBLAI_KHAN_MONGOLIA</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_JOAO_III,StandardPlayers::LEADER_JOAO_III,Players:Expansion1_Players::LEADER_JOAO_III,Players:Expansion2_Players::LEADER_JOAO_III</LeaderPlayable>
+    </Criteria>
+    <Criteria id="DLC_JuliusCaesar">
+      <LeaderPlayable>Players:StandardPlayers::LEADER_JULIUS_CAESAR,StandardPlayers::LEADER_JULIUS_CAESAR,Players:Expansion1_Players::LEADER_JULIUS_CAESAR,Players:Expansion2_Players::LEADER_JULIUS_CAESAR</LeaderPlayable>
+    </Criteria>
+    <Criteria id="LeaderPassLeaders">
+      <LeaderPlayable>Players:StandardPlayers::LEADER_ABRAHAM_LINCOLN,StandardPlayers::LEADER_ABRAHAM_LINCOLN,Players:Expansion1_Players::LEADER_ABRAHAM_LINCOLN,Players:Expansion2_Players::LEADER_ABRAHAM_LINCOLN</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_NZINGA_MBANDE,StandardPlayers::LEADER_NZINGA_MBANDE,Players:Expansion1_Players::LEADER_NZINGA_MBANDE,Players:Expansion2_Players::LEADER_NZINGA_MBANDE</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_SALADIN_ALT,StandardPlayers::LEADER_SALADIN_ALT,Players:Expansion1_Players::LEADER_SALADIN_ALT,Players:Expansion2_Players::LEADER_SALADIN_ALT</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_NADER_SHAH,Players:Expansion1_Players::LEADER_NADER_SHAH,Players:Expansion2_Players::LEADER_NADER_SHAH</LeaderPlayable>
+      <LeaderPlayable>Players:Expansion2_Players::LEADER_SULEIMAN_ALT</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_TOKUGAWA,Players:Expansion1_Players::LEADER_TOKUGAWA,Players:Expansion2_Players::LEADER_TOKUGAWA</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_YONGLE,Players:Expansion1_Players::LEADER_YONGLE,Players:Expansion2_Players::LEADER_YONGLE</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_WU_ZETIAN,Players:Expansion1_Players::LEADER_WU_ZETIAN,Players:Expansion2_Players::LEADER_WU_ZETIAN</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_QIN_ALT,Players:Expansion1_Players::LEADER_QIN_ALT,Players:Expansion2_Players::LEADER_QIN_ALT</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_RAMSES,Players:Expansion1_Players::LEADER_RAMSES,Players:Expansion2_Players::LEADER_RAMSES</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_CLEOPATRA_ALT,Players:Expansion1_Players::LEADER_CLEOPATRA_ALT,Players:Expansion2_Players::LEADER_CLEOPATRA_ALT</LeaderPlayable>
+      <LeaderPlayable>Players:Expansion2_Players::LEADER_SUNDIATA_KEITA</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_THEODORA,Players:Expansion1_Players::LEADER_THEODORA,Players:Expansion2_Players::LEADER_THEODORA</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_LUDWIG,Players:Expansion1_Players::LEADER_LUDWIG,Players:Expansion2_Players::LEADER_LUDWIG</LeaderPlayable>
+      <LeaderPlayable>Players:Expansion1_Players::LEADER_SEJONG, Players:Expansion2_Players::LEADER_SEJONG</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_ELIZABETH,Players:Expansion1_Players::LEADER_ELIZABETH,Players:Expansion2_Players::LEADER_ELIZABETH</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_HARALD_ALT,Players:Expansion1_Players::LEADER_HARALD_ALT,Players:Expansion2_Players::LEADER_HARALD_ALT</LeaderPlayable>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_VICTORIA_ALT,Players:Expansion1_Players::LEADER_VICTORIA_ALT,Players:Expansion2_Players::LEADER_VICTORIA_ALT</LeaderPlayable>
+    </Criteria>
+    <Criteria id="RH_Monopolies_Mode">
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>GAMEMODE_MONOPOLIES</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="RH_Heroes_Mode">
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>GAMEMODE_HEROES</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="GEDEMO_NAPOLEON">
+      <ModInUse>cf3588c2-f427-412e-b8c6-ca67f8a35a02</ModInUse>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_GEDEMO_NAPOLEON,Players:Expansion1_Players::LEADER_GEDEMO_NAPOLEON,Players:Expansion2_Players::LEADER_GEDEMO_NAPOLEON</LeaderPlayable>
+    </Criteria>
+    <Criteria id="RH_Tree_Randomizer_Mode">
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>GAMEMODE_TREE_RANDOMIZER</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="JFD_GERMANY">
+      <LeaderPlayable>Players:StandardPlayers::LEADER_JFD_HITLER,Players:Expansion1_Players::LEADER_JFD_HITLER,Players:Expansion2_Players::LEADER_JFD_HITLER</LeaderPlayable>
+    </Criteria>
+    <Criteria id="JFD_SOVIET_UNION">
+      <ModInUse>b84b7d86-2932-430c-af77-8fbffb97e113</ModInUse>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_JFD_STALIN,Players:Expansion1_Players::LEADER_JFD_STALIN,Players:Expansion2_Players::LEADER_JFD_STALIN</LeaderPlayable>
+    </Criteria>
+    <Criteria id="JFD_MUSSOLINI">
+      <ModInUse>b53ca05d-b1d9-4f48-b551-22ad182dcff5</ModInUse>
+      <LeaderPlayable>Players:StandardPlayers::LEADER_JFD_MUSSOLINI,Players:Expansion1_Players::LEADER_JFD_MUSSOLINI,Players:Expansion2_Players::LEADER_JFD_MUSSOLINI</LeaderPlayable>
+    </Criteria>
+    <Criteria id="DEITY_PLUS_SUPPORT">
+      <ModInUse>8a6be682-92e6-4a00-8ab8-e5df53b670e8</ModInUse>
+    </Criteria>
+    <Criteria id="DEITY_PLUS_FEWERUNITS">
+      <ModInUse>8a6be682-92e6-4a00-8ab8-e5df53b670e8</ModInUse>
+      <ConfigurationValueMatches>
+        <ConfigurationId>DEITYPLUSPLUS_SETTINGS_JGP</ConfigurationId>
+        <Group>Game</Group>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="DEITY_PLUS_STANDARD_UNITS">
+      <ModInUse>8a6be682-92e6-4a00-8ab8-e5df53b670e8</ModInUse>
+      <ConfigurationValueMatches>
+        <ConfigurationId>DEITYPLUSPLUS_SETTINGS_JGP</ConfigurationId>
+        <Group>Game</Group>
+        <Value>0</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="DEITY_PLUS_NO_UNITS">
+      <ModInUse>8a6be682-92e6-4a00-8ab8-e5df53b670e8</ModInUse>
+      <ConfigurationValueMatches>
+        <ConfigurationId>DEITYPLUSPLUS_SETTINGS_JGP</ConfigurationId>
+        <Group>Game</Group>
+        <Value>2</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="MONOPOLIES_PLUS_SUPPORT">
+      <ModInUse>b248a322-3e2a-4a6a-830a-6b0d1f3435fc</ModInUse>
+    </Criteria>
+    <Criteria id="DLCAztec">
+      <LeaderPlayable>Players:StandardPlayers::LEADER_MONTEZUMA,Players:Expansion1_Players::LEADER_MONTEZUMA,Players:Expansion2_Players::LEADER_MONTEZUMA</LeaderPlayable>
+    </Criteria>
+    <Criteria id="RH_ONLINE_SPEED">
+      <ConfigurationValueMatches>
+        <ConfigurationId>GAME_SPEED_TYPE</ConfigurationId>
+        <Group>Game</Group>
+        <Value>GAMESPEED_ONLINE</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="RH_QUICK_SPEED">
+      <ConfigurationValueMatches>
+        <ConfigurationId>GAME_SPEED_TYPE</ConfigurationId>
+        <Group>Game</Group>
+        <Value>GAMESPEED_QUICK</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="STANDARD_DIPLO_OFFSET">
+      <ConfigurationValueMatches>
+        <ConfigurationId>RH_AI_SETTINGS</ConfigurationId>
+        <Group>Game</Group>
+        <Value>0</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="LOWER_DIPLO_OFFSET">
+      <ConfigurationValueMatches>
+        <ConfigurationId>RH_AI_SETTINGS</ConfigurationId>
+        <Group>Game</Group>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="LOWEST_DIPLO_OFFSET">
+      <ConfigurationValueMatches>
+        <ConfigurationId>RH_AI_SETTINGS</ConfigurationId>
+        <Group>Game</Group>
+        <Value>2</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="RH_AI_REVIVAL_OF_MESOPOTAMIA_GAMEMODE_ENABLED">
+      <ConfigurationValueMatches>
+        <ConfigurationId>RH_AI_CONFIG_ROM</ConfigurationId>
+        <Group>Game</Group>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="RH_AI_EXTRA_STRATEGICS_ENABLED">
+      <ConfigurationValueMatches>
+        <ConfigurationId>RH_AI_CONFIG_STRATEGICS</ConfigurationId>
+        <Group>Game</Group>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="RH_AI_REDUCED_STARTING_UNITS_ENABLED">
+      <ConfigurationValueMatches>
+        <ConfigurationId>RH_AI_CONFIG_STARTING_UNITS</ConfigurationId>
+        <Group>Game</Group>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="RH_AI_REDUCED_AGG">
+      <ConfigurationValueMatches>
+        <ConfigurationId>RH_AI_CONFIG_EARLY_AGG</ConfigurationId>
+        <Group>Game</Group>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="RH_AI_EXTRA_VISION">
+      <ConfigurationValueMatches>
+        <ConfigurationId>RH_AI_CONFIG_TACTICAL_KNOWLEDGE</ConfigurationId>
+        <Group>Game</Group>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="RH_WILDW_COMMUNITY_EXTENSION_ENABLED">
+      <ModInUse>3351473b-0746-417a-a618-2b66a04d8f3d</ModInUse>
+    </Criteria>
+    <Criteria id="BTT">
+      <ModInUse>23acd19c-377a-4da8-b8cb-87d3c7fc71af</ModInUse>
+    </Criteria>
+    <Criteria id="Expansion1_BTT">
+      <GameCoreInUse>Expansion1</GameCoreInUse>
+      <ModInUse>23acd19c-377a-4da8-b8cb-87d3c7fc71af</ModInUse>
+    </Criteria>
+    <Criteria id="Expansion2_BTT">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+      <ModInUse>23acd19c-377a-4da8-b8cb-87d3c7fc71af</ModInUse>
+    </Criteria>
+  </ActionCriteria>
+  <FrontEndActions>
+    <UpdateText id="RH_TEXT">
+      <Properties>
+        <LoadOrder>580</LoadOrder>
+      </Properties>
+      <File>core/Other/RH_AI_Loc_Text.xml</File>
+    </UpdateText>
+    <UpdateDatabase id="RH_SETUP">
+      <Properties>
+        <LoadOrder>590</LoadOrder>
+      </Properties>
+      <File>core/Other/Parameter_Setup.sql</File>
+    </UpdateDatabase>
+  </FrontEndActions>
+  <InGameActions>
+    <UpdateDatabase id="RH_AI_GPP">
+      <Properties>
+        <LoadOrder>3</LoadOrder>
+      </Properties>
+      <File>core/Main/LAI_Main.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_GPP2">
+      <Properties>
+        <LoadOrder>4</LoadOrder>
+      </Properties>
+      <File>core/Strategies/Relic_Strat.sql</File>
+      <File>core/Strategies/Internal_Strat4.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_Standard_Diplo_Offset" criteria="STANDARD_DIPLO_OFFSET">
+      <Properties>
+        <LoadOrder>595</LoadOrder>
+      </Properties>
+      <File>core/Other/Diplomacy_Offset/Standard_Offset.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_Lower_Diplo_Offset" criteria="LOWER_DIPLO_OFFSET">
+      <Properties>
+        <LoadOrder>595</LoadOrder>
+      </Properties>
+      <File>core/Other/Diplomacy_Offset/Lower_Offset.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_Lowest_Diplo_Offset" criteria="LOWEST_DIPLO_OFFSET">
+      <Properties>
+        <LoadOrder>595</LoadOrder>
+      </Properties>
+      <File>core/Other/Diplomacy_Offset/Lowest_Offset.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_MISC" criteria="LOWEST_DIPLO_OFFSET">
+      <Properties>
+        <LoadOrder>596</LoadOrder>
+      </Properties>
+      <File>core/Other/Misc.sql</File>
+    </UpdateDatabase>
+    <ImportFiles id="RH_AI_SETUP">
+      <File>core/Strategies/RH.xml</File>
+      <File>core/Strategies/RH.lua</File>
+    </ImportFiles>
+    <AddUserInterfaces id="RH_AI_SETUP_2">
+      <Properties>
+        <Context>InGame</Context>
+      </Properties>
+      <File>core/Strategies/RH.xml</File>
+    </AddUserInterfaces>
+    <ImportFiles id="RH_WILDW_AI_SETUP" criteria="RH_WILDW_COMMUNITY_EXTENSION_ENABLED">
+      <File>core/Strategies/Community_Extension/UI/ExposedMembers.lua</File>
+      <File>core/Strategies/Community_Extension/UI/ExposedMembers.xml</File>
+    </ImportFiles>
+    <AddUserInterfaces id="RH_WILDW_AI_EXPOSEDMEMBERS" criteria="RH_WILDW_COMMUNITY_EXTENSION_ENABLED">
+      <Properties>
+        <Context>InGame</Context>
+        <LoadOrder>10</LoadOrder>
+      </Properties>
+      <File>core/Strategies/Community_Extension/UI/ExposedMembers.xml</File>
+    </AddUserInterfaces>
+    <UpdateDatabase id="RH_AI_MAIN">
+      <Properties>
+        <LoadOrder>600</LoadOrder>
+      </Properties>
+      <File>core/Ops/Ops.sql</File>
+      <File>core/Other/May.sql</File>
+      <File>core/Main/Diplomacy/Diplomacy.xml</File>
+      <File>core/Main/Diplomacy/RH_New_Diplo_Strat1.sql</File>
+      <File>core/Main/Diplomacy/RH_New_Diplo_Strat2.sql</File>
+      <File>core/Other/Strategics.sql</File>
+      <File>core/Other/Various_Bugfix.sql</File>
+      <File>core/Strategies/RH_Yields1.sql</File>
+      <File>core/Strategies/RH_Yields2.sql</File>
+      <File>core/Strategies/RH_Yields3.sql</File>
+      <File>core/Strategies/RH_Yields4.sql</File>
+      <File>core/Strategies/RH_Yields5.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_SCALE_MODE" criteria="RH_AI_REDUCED_STARTING_UNITS_ENABLED">
+      <Properties>
+        <LoadOrder>605</LoadOrder>
+      </Properties>
+      <File>core/Other/Scale.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_AGG_MODE" criteria="RH_AI_REDUCED_AGG">
+      <Properties>
+        <LoadOrder>608</LoadOrder>
+      </Properties>
+      <File>core/Other/RH_Gamemodes/Early_Agg.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_EXTRA_VISION_MODE" criteria="RH_AI_EXTRA_VISION">
+      <Properties>
+        <LoadOrder>609</LoadOrder>
+      </Properties>
+      <File>core/Other/Vision_Changes/RH_Extra_Military_Sight.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_MAIN_2">
+      <Properties>
+        <LoadOrder>610</LoadOrder>
+      </Properties>
+      <File>core/Main/LAI_Main2.sql</File>
+      <File>core/Main/LAI_Main3.sql</File>
+      <File>core/Main/LAI_Main4.sql</File>
+      <File>core/Main/Decisions/Pillage.xml</File>
+      <File>core/Main/Decisions/Pillage_Aggressive.xml</File>
+      <File>core/Main/Decisions/Air.xml</File>
+      <File>core/Main/Decisions/RH_Settlement.xml</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_OPS">
+      <Properties>
+        <LoadOrder>620</LoadOrder>
+      </Properties>
+      <File>core/Ops/Ops2.sql</File>
+      <File>core/Ops/Ops3.sql</File>
+      <File>core/Ops/Ops4.sql</File>
+      <File>core/Ops/Ops5.sql</File>
+      <File>core/Ops/Ops6.sql</File>
+      <File>core/Ops/Ops7.sql</File>
+      <File>core/Ops/Ops8.sql</File>
+      <File>core/Ops/Settle.sql</File>
+      <File>core/Ops/SettlementOpStrategy.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_VICT">
+      <Properties>
+        <LoadOrder>630</LoadOrder>
+      </Properties>
+      <File>core/Strategies/Military_Strat.xml</File>
+      <File>core/Strategies/Vict.sql</File>
+      <File>core/Strategies/Vict2.sql</File>
+      <File>core/Strategies/Vict3.sql</File>
+      <File>core/Strategies/Vict4.sql</File>
+      <File>core/Strategies/Vict5.sql</File>
+      <File>core/Strategies/Pantheons.sql</File>
+      <File>core/Strategies/Pantheons2.sql</File>
+      <File>core/Main/Decisions/Air_Defense.xml</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_INT_STRATEGIES">
+      <Properties>
+        <LoadOrder>635</LoadOrder>
+      </Properties>
+      <File>core/Strategies/Internal_Strat.sql</File>
+      <File>core/Strategies/Internal_Strat2.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_STRATEGIES">
+      <Properties>
+        <LoadOrder>640</LoadOrder>
+      </Properties>
+      <File>core/Strategies/Era_Strat.sql</File>
+      <File>core/Strategies/Era_Strat2.sql</File>
+      <File>core/Strategies/Era_Strat3.sql</File>
+      <File>core/Strategies/Era_Strat4.sql</File>
+      <File>core/Strategies/Naval.sql</File>
+      <File>core/Strategies/New_Strategies.xml</File>
+      <File>core/Strategies/Extended_Strat.sql</File>
+      <File>core/Strategies/Extended_Wonder_Strat.sql</File>
+      <File>core/Strategies/Commemorations_RH.sql</File>
+      <File>core/Strategies/Military_Strat2.sql</File>
+      <File>core/Strategies/CS_Strat.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_DECISIONS">
+      <Properties>
+        <LoadOrder>650</LoadOrder>
+      </Properties>
+      <File>core/Main/Decisions/Moves.xml</File>
+      <File>core/Main/Decisions/Backup_Trees.xml</File>
+      <File>core/Main/Decisions/Nuke_Test.xml</File>
+      <File>core/Main/Decisions/Late_Tree.xml</File>
+      <File>core/Leaders/Trait_Leader.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_HL_GAMEMODE" criteria="RH_Heroes_Mode">
+      <Properties>
+        <LoadOrder>655</LoadOrder>
+      </Properties>
+      <File>core/Other/Gamemode_Support/RH_Heroes_And_Legends.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_MC_GAMEMODE" criteria="RH_Monopolies_Mode">
+      <Properties>
+        <LoadOrder>656</LoadOrder>
+      </Properties>
+      <File>core/Other/Gamemode_Support/RH_MC_Mode.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_TR_GAMEMODE" criteria="RH_Tree_Randomizer_Mode">
+      <Properties>
+        <LoadOrder>660</LoadOrder>
+      </Properties>
+      <File>core/Other/Gamemode_Support/RH_Tree_Randomizer.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_BASE_LEADERS">
+      <Properties>
+        <LoadOrder>660</LoadOrder>
+      </Properties>
+      <File>core/Leaders/Base/RH_Base_Africa.sql</File>
+      <File>core/Leaders/Base/RH_Base_America.sql</File>
+      <File>core/Leaders/Base/RH_Base_Asia.sql</File>
+      <File>core/Leaders/Base/RH_Base_East_Europe.sql</File>
+      <File>core/Leaders/Base/RH_Base_West_Europe.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_NAPOLEON" criteria="GEDEMO_NAPOLEON">
+      <Properties>
+        <LoadOrder>665</LoadOrder>
+      </Properties>
+      <File>core/Leaders/Modded/Gedemo_Napolean.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_SOVIET" criteria="JFD_SOVIET_UNION">
+      <Properties>
+        <LoadOrder>670</LoadOrder>
+      </Properties>
+      <File>core/Leaders/Modded/Soviet.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_GERMANY" criteria="JFD_GERMANY">
+      <Properties>
+        <LoadOrder>680</LoadOrder>
+      </Properties>
+      <File>core/Leaders/Modded/Germany.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_ITALY" criteria="JFD_MUSSOLINI">
+      <Properties>
+        <LoadOrder>690</LoadOrder>
+      </Properties>
+      <File>core/Leaders/Modded/Italy.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_Poland" criteria="DLC_Poland">
+      <Properties>
+        <LoadOrder>700</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/Poland.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_Australia" criteria="DLC_Australia">
+      <Properties>
+        <LoadOrder>710</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/Australia.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_MacedoniaPersia" criteria="DLC_MacedoniaPersia">
+      <Properties>
+        <LoadOrder>720</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/Macedon_Persia.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_MacedoniaPersia_Changes" criteria="DLC_MacedoniaPersiaChanges">
+      <Properties>
+        <LoadOrder>725</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/Macedon_Persia.xml</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_Nubia" criteria="DLC_Nubia">
+      <Properties>
+        <LoadOrder>730</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/Nubia.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_IndonesiaKhmer" criteria="DLC_IndonesiaKhmer">
+      <Properties>
+        <LoadOrder>740</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/Khmer_Indon.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_Leaders_XP1" criteria="Expansion1Leaders">
+      <Properties>
+        <LoadOrder>750</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/Rise_and_Fall.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_XP1_Changes" criteria="Expansion1Gameplay">
+      <Properties>
+        <LoadOrder>755</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/Rise_and_Fall.xml</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_Leaders_XP2" criteria="Expansion2Leaders">
+      <Properties>
+        <LoadOrder>760</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/Gathering_Storm.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_NewFrontierPass" criteria="NewFrontierPassLeaders">
+      <Properties>
+        <LoadOrder>770</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/New_Frontier_Pass.sql</File>
+      <File>core/Leaders/DLC/New_Frontier_Pass2.sql</File>
+      <File>core/Leaders/DLC/New_Frontier_Pass.xml</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_JuliusCaesar" criteria="DLC_JuliusCaesar">
+      <Properties>
+        <LoadOrder>780</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/JuliusCaesar.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_LeaderPass" criteria="LeaderPassLeaders">
+      <Properties>
+        <LoadOrder>790</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/Leader_Pass.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_Aztec" criteria="DLCAztec">
+      <Properties>
+        <LoadOrder>800</LoadOrder>
+      </Properties>
+      <File>core/Leaders/DLC/Aztec.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_Monopolies_Plus_Support" criteria="MONOPOLIES_PLUS_SUPPORT">
+      <Properties>
+        <LoadOrder>810</LoadOrder>
+      </Properties>
+      <File>core/Other/Mod_Support/Monopolies_Plus_Tycoons_Investors_Support.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_DEITY_PLUS_SUPPORT" criteria="DEITY_PLUS_SUPPORT">
+      <Properties>
+        <LoadOrder>811</LoadOrder>
+      </Properties>
+      <File>core/Other/Deity_Plus_Support.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_DEITY_PLUS_FEWERUNITS" criteria="DEITY_PLUS_FEWERUNITS">
+      <Properties>
+        <LoadOrder>812</LoadOrder>
+      </Properties>
+      <File>core/Other/Deity_Plus_Fewer_Starting_Units.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_DEITY_PLUS_STANDARD_UNITS" criteria="DEITY_PLUS_STANDARD_UNITS">
+      <Properties>
+        <LoadOrder>815</LoadOrder>
+      </Properties>
+      <File>core/Other/Deity_Plus_Standard_Starting_Units_Changes.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_DEITY_PLUS_NO_UNITS" criteria="DEITY_PLUS_NO_UNITS">
+      <Properties>
+        <LoadOrder>816</LoadOrder>
+      </Properties>
+      <File>core/Other/Deity_Plus_No_Starting_Units.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_ONLINE_SPEED" criteria="RH_ONLINE_SPEED">
+      <Properties>
+        <LoadOrder>820</LoadOrder>
+      </Properties>
+      <File>core/Other/Game_Speed_Support/RH_Online_Speed.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_QUICK_SPEED" criteria="RH_QUICK_SPEED">
+      <Properties>
+        <LoadOrder>821</LoadOrder>
+      </Properties>
+      <File>core/Other/Game_Speed_Support/RH_Quick_Speed.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_ROM_ENABLED" criteria="RH_AI_REVIVAL_OF_MESOPOTAMIA_GAMEMODE_ENABLED">
+      <Properties>
+        <LoadOrder>825</LoadOrder>
+      </Properties>
+      <File>core/Other/RH_Gamemodes/RH_ROM.sql</File>
+      <File>core/Other/RH_Gamemodes/RH_ROM.xml</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_EXTRA_STRATEGICS" criteria="RH_AI_EXTRA_STRATEGICS_ENABLED">
+      <Properties>
+        <LoadOrder>830</LoadOrder>
+      </Properties>
+      <File>core/Other/RH_Gamemodes/Extra_Strategics/RH_Extra_Strategics.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_INT_STRATEGIES_2">
+      <Properties>
+        <LoadOrder>15005</LoadOrder>
+      </Properties>
+      <File>core/Strategies/Internal_Strat3.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="RH_AI_LUA_REFERENCE_TABLES">
+      <Properties>
+        <LoadOrder>1090</LoadOrder>
+      </Properties>
+      <File>core/UI/lua_reference_tables.sql</File>
+    </UpdateDatabase>
+    <ImportFiles id="LUA_Replacers">
+      <Properties>
+        <LoadOrder>1090</LoadOrder>
+      </Properties>
+      <File>core/UI/ToolTipHelper.lua</File>
+      <File>core/UI/CivilopediaPage_District.lua</File>
+      <File>core/UI/ReportScreenSupport.lua</File>
+      <File>core/UI/TechTree_support.lua</File>
+    </ImportFiles>
+    <ReplaceUIScript id="ResearchChooserHide">
+      <Properties>
+        <LoadOrder>1100</LoadOrder>
+        <LuaContext>ResearchChooser</LuaContext>
+        <LuaReplace>core/UI/ResearchChooser_overrides.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="ReplaceUI_TechTree_Base">
+      <Properties>
+        <LoadOrder>10950</LoadOrder>
+        <LuaContext>TechTree</LuaContext>
+        <LuaReplace>core/UI/TechTree_overrides.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="BTT_ReplaceUI_TechTree_Base" criteria="BTT">
+      <Properties>
+        <LoadOrder>11000</LoadOrder>
+        <LuaContext>TechTree</LuaContext>
+        <LuaReplace>core/UI/BTT_wrapper.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="BTT_ReplaceUI_TechTree_Base" criteria="Expansion1_BTT">
+      <Properties>
+        <LoadOrder>11050</LoadOrder>
+        <LuaContext>TechTree</LuaContext>
+        <LuaReplace>core/UI/BTT_wrapper_XP1.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="BTT_ReplaceUI_TechTree_Base" criteria="Expansion2_BTT">
+      <Properties>
+        <LoadOrder>11100</LoadOrder>
+        <LuaContext>TechTree</LuaContext>
+        <LuaReplace>core/UI/BTT_wrapper_XP2.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="ReplaceUI_ToolTip">
+      <Properties>
+        <LoadOrder>10950</LoadOrder>
+        <LuaContext>PlotToolTip</LuaContext>
+        <LuaReplace>core/UI/ToolTip_Adjust.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="ReplaceUI_ReportScreen">
+      <Properties>
+        <LoadOrder>10950</LoadOrder>
+        <LuaContext>ReportScreen</LuaContext>
+        <LuaReplace>core/UI/ReportScreen_overrides.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="ReplaceUI_ReportScreen" criteria="Expansion1">
+      <Properties>
+        <LoadOrder>10950</LoadOrder>
+        <LuaContext>ReportScreen</LuaContext>
+        <LuaReplace>core/UI/ReportScreen_overrides_XP1.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="ReplaceUI_ReportScreen" criteria="Expansion2">
+      <Properties>
+        <LoadOrder>10950</LoadOrder>
+        <LuaContext>ReportScreen</LuaContext>
+        <LuaReplace>core/UI/ReportScreen_overrides_XP2.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <ReplaceUIScript id="ReplaceUI_PlotYield">
+      <Properties>
+        <LoadOrder>11100</LoadOrder>
+        <LuaContext>PlotInfo</LuaContext>
+        <LuaReplace>core/UI/PlotInfo_overrides.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+    <UpdateText id="RH_TEXT_2">
+      <File>core/Other/RH_AI_Loc_Text.xml</File>
+    </UpdateText>
+    <UpdateDatabase id="IAEA_Balance">
+      <Properties>
+        <LoadOrder>900</LoadOrder>
+      </Properties>
+      <File>core/IAEA/IAEA_Balance.sql</File>
+    </UpdateDatabase>
+    <AddGameplayScripts id="IAEA_Core">
+      <Properties>
+        <LoadOrder>901</LoadOrder>
+      </Properties>
+      <File>core/IAEA/IAEA_Core.lua</File>
+    </AddGameplayScripts>
+    <UpdateDatabase id="IAEA_Final_Cleanup">
+      <Properties>
+        <LoadOrder>999999</LoadOrder>
+      </Properties>
+      <File>core/IAEA/IAEA_Final_Cleanup.sql</File>
+    </UpdateDatabase>
+    <ImportFiles id="IAEA_Monitor_UI_Import">
+      <Properties>
+        <LoadOrder>12000</LoadOrder>
+      </Properties>
+      <File>core/IAEA/UI/IAEA_Monitor.lua</File>
+      <File>core/IAEA/UI/IAEA_Monitor.xml</File>
+    </ImportFiles>
+    <AddUserInterfaces id="IAEA_Monitor_UI">
+      <Properties>
+        <Context>InGame</Context>
+        <LoadOrder>12001</LoadOrder>
+      </Properties>
+      <File>core/IAEA/UI/IAEA_Monitor.xml</File>
+    </AddUserInterfaces>
+  </InGameActions>
+  <Files>
+    <File>core/Strategies/Military_Strat.xml</File>
+    <File>core/Main/LAI_Main.sql</File>
+    <File>core/Strategies/Era_Strat.sql</File>
+    <File>core/Strategies/Era_Strat2.sql</File>
+    <File>core/Strategies/Era_Strat3.sql</File>
+    <File>core/Strategies/Era_Strat4.sql</File>
+    <File>core/Strategies/Vict.sql</File>
+    <File>core/Strategies/Vict2.sql</File>
+    <File>core/Strategies/Vict3.sql</File>
+    <File>core/Strategies/Vict4.sql</File>
+    <File>core/Strategies/Vict5.sql</File>
+    <File>core/Strategies/Internal_Strat.sql</File>
+    <File>core/Strategies/Internal_Strat2.sql</File>
+    <File>core/Strategies/Internal_Strat3.sql</File>
+    <File>core/Strategies/Internal_Strat4.sql</File>
+    <File>core/Strategies/Extended_Strat.sql</File>
+    <File>core/Strategies/Extended_Wonder_Strat.sql</File>
+    <File>core/Strategies/Commemorations_RH.sql</File>
+    <File>core/Strategies/Military_Strat2.sql</File>
+    <File>core/Strategies/Relic_Strat.sql</File>
+    <File>core/Strategies/Pantheons.sql</File>
+    <File>core/Strategies/Pantheons2.sql</File>
+    <File>core/Strategies/RH_Yields1.sql</File>
+    <File>core/Strategies/RH_Yields2.sql</File>
+    <File>core/Strategies/RH_Yields3.sql</File>
+    <File>core/Strategies/RH_Yields4.sql</File>
+    <File>core/Strategies/RH_Yields5.sql</File>
+    <File>core/Strategies/RH.xml</File>
+    <File>core/Strategies/RH.lua</File>
+    <File>core/Experimental/Promotion_Test3.lua</File>
+    <File>core/Experimental/ExposedUnitPromotionFunctions.lua</File>
+    <File>core/Experimental/ExposedUnitPromotionFunctions.xml</File>
+    <File>core/Strategies/CS_Strat.sql</File>
+    <File>core/Leaders/Trait_Leader.sql</File>
+    <File>core/Leaders/Base/RH_Base_Africa.sql</File>
+    <File>core/Leaders/Base/RH_Base_America.sql</File>
+    <File>core/Leaders/Base/RH_Base_Asia.sql</File>
+    <File>core/Leaders/Base/RH_Base_East_Europe.sql</File>
+    <File>core/Leaders/Base/RH_Base_West_Europe.sql</File>
+    <File>core/Leaders/Modded/Gedemo_Napolean.sql</File>
+    <File>core/Leaders/Modded/Soviet.sql</File>
+    <File>core/Leaders/Modded/Germany.sql</File>
+    <File>core/Leaders/Modded/Italy.sql</File>
+    <File>core/Leaders/DLC/Aztec.sql</File>
+    <File>core/Leaders/DLC/Poland.sql</File>
+    <File>core/Leaders/DLC/Australia.sql</File>
+    <File>core/Leaders/DLC/Macedon_Persia.sql</File>
+    <File>core/Leaders/DLC/Macedon_Persia.xml</File>
+    <File>core/Leaders/DLC/Nubia.sql</File>
+    <File>core/Leaders/DLC/Khmer_Indon.sql</File>
+    <File>core/Leaders/DLC/Rise_and_Fall.sql</File>
+    <File>core/Leaders/DLC/Rise_and_Fall.xml</File>
+    <File>core/Leaders/DLC/Gathering_Storm.sql</File>
+    <File>core/Leaders/DLC/New_Frontier_Pass.sql</File>
+    <File>core/Leaders/DLC/New_Frontier_Pass2.sql</File>
+    <File>core/Leaders/DLC/New_Frontier_Pass.xml</File>
+    <File>core/Leaders/DLC/JuliusCaesar.sql</File>
+    <File>core/Leaders/DLC/Leader_Pass.sql</File>
+    <File>core/Main/LAI_Main2.sql</File>
+    <File>core/Main/LAI_Main3.sql</File>
+    <File>core/Main/LAI_Main4.sql</File>
+    <File>core/Strategies/Naval.sql</File>
+    <File>core/Main/Decisions/Moves.xml</File>
+    <File>core/Main/Decisions/Backup_Trees.xml</File>
+    <File>core/Main/Decisions/Nuke_Test.xml</File>
+    <File>core/Main/Decisions/Late_Tree.xml</File>
+    <File>core/Main/Decisions/Air_Defense.xml</File>
+    <File>core/Other/Gamemode_Support/RH_Heroes_And_Legends.sql</File>
+    <File>core/Other/Gamemode_Support/RH_MC_Mode.sql</File>
+    <File>core/Other/Gamemode_Support/RH_Tree_Randomizer.sql</File>
+    <File>core/Ops/Settle.sql</File>
+    <File>core/Other/Scale.sql</File>
+    <File>core/Main/Decisions/Pillage.xml</File>
+    <File>core/Main/Decisions/Pillage_Aggressive.xml</File>
+    <File>core/Main/Decisions/Air.xml</File>
+    <File>core/Main/Decisions/RH_Settlement.xml</File>
+    <File>core/Ops/Ops.sql</File>
+    <File>core/Ops/Ops2.sql</File>
+    <File>core/Ops/Ops3.sql</File>
+    <File>core/Ops/Ops4.sql</File>
+    <File>core/Ops/Ops5.sql</File>
+    <File>core/Ops/Ops6.sql</File>
+    <File>core/Ops/Ops7.sql</File>
+    <File>core/Ops/Ops8.sql</File>
+    <File>core/Ops/SettlementOpStrategy.sql</File>
+    <File>core/Other/May.sql</File>
+    <File>core/Main/Diplomacy/Diplomacy.xml</File>
+    <File>core/Main/Diplomacy/RH_New_Diplo_Strat1.sql</File>
+    <File>core/Main/Diplomacy/RH_New_Diplo_Strat2.sql</File>
+    <File>core/Other/Strategics.sql</File>
+    <File>core/Other/Various_Bugfix.sql</File>
+    <File>core/Other/Deity_Plus_Support.sql</File>
+    <File>core/Other/Deity_Plus_Standard_Starting_Units_Changes.sql</File>
+    <File>core/Other/Deity_Plus_Fewer_Starting_Units.sql</File>
+    <File>core/Other/Deity_Plus_No_Starting_Units.sql</File>
+    <File>core/Strategies/New_Strategies.xml</File>
+    <File>core/Other/Mod_Support/Monopolies_Plus_Tycoons_Investors_Support.sql</File>
+    <File>core/Other/Parameter_Setup.sql</File>
+    <File>core/Other/Diplomacy_Offset/Standard_Offset.sql</File>
+    <File>core/Other/Diplomacy_Offset/Lower_Offset.sql</File>
+    <File>core/Other/Diplomacy_Offset/Lowest_Offset.sql</File>
+    <File>core/Other/RH_Gamemodes/Early_Agg.sql</File>
+    <File>core/Other/Vision_Changes/RH_Extra_Military_Sight.sql</File>
+    <File>core/Other/RH_Gamemodes/RH_ROM.sql</File>
+    <File>core/Other/RH_Gamemodes/RH_ROM.xml</File>
+    <File>core/Other/RH_Gamemodes/Extra_Strategics/RH_Extra_Strategics.sql</File>
+    <File>core/Other/RH_AI_Loc_Text.xml</File>
+    <File>core/Other/Misc.sql</File>
+    <File>core/Other/Game_Speed_Support/RH_Online_Speed.sql</File>
+    <File>core/Other/Game_Speed_Support/RH_Quick_Speed.sql</File>
+    <File>core/UI/ResearchChooser_overrides.lua</File>
+    <File>core/UI/ToolTipHelper.lua</File>
+    <File>core/UI/CivilopediaPage_District.lua</File>
+    <File>core/UI/lua_reference_tables.sql</File>
+    <File>core/UI/TechTree_support.lua</File>
+    <File>core/UI/TechTree_overrides.lua</File>
+    <File>core/UI/BTT_wrapper.lua</File>
+    <File>core/UI/BTT_wrapper_XP1.lua</File>
+    <File>core/UI/BTT_wrapper_XP2.lua</File>
+    <File>core/UI/ToolTip_Adjust.lua</File>
+    <File>core/UI/PlotInfo_overrides.lua</File>
+    <File>core/UI/ReportScreenSupport.lua</File>
+    <File>core/UI/ReportScreen_overrides.lua</File>
+    <File>core/UI/ReportScreen_overrides_XP1.lua</File>
+    <File>core/UI/ReportScreen_overrides_XP2.lua</File>
+    <File>core/Strategies/Community_Extension/UI/ExposedMembers.xml</File>
+    <File>core/Strategies/Community_Extension/UI/ExposedMembers.lua</File>
+    <File>core/IAEA/IAEA_Balance.sql</File>
+    <File>core/IAEA/IAEA_Core.lua</File>
+    <File>core/IAEA/IAEA_Final_Cleanup.sql</File>
+      <File>core/IAEA/UI/IAEA_Monitor.lua</File>
+    <File>core/IAEA/UI/IAEA_Monitor.xml</File>
+</Files>
+</Mod>

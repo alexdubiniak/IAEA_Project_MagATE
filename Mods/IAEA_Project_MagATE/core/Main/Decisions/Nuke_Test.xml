@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- RH Nuclear Assault 2 Test -->
+
+<GameInfo>
+
+  <!-- RH Settling Behaviour Tree Test -->
+  <AiOperationDefs>
+    <Update>
+      <Where OperationName="Nuclear Assault"/>
+      <Set BehaviorTree="RH Nuclear Blitz v1"/>
+    </Update>
+  </AiOperationDefs>
+
+  <BehaviorTrees>
+    <Row TreeName="RH Nuclear Blitz v1" />
+  </BehaviorTrees>
+
+
+<BehaviorTreeNodes>
+
+
+  <!-- 0) Gate: only run this blitz logic if the AI is actually willing to use nukes -->
+  <Row NodeType="Sequence"             NodeId="0"  TreeName="RH Nuclear Blitz v1" JumpTo="13" />
+  <Row NodeType="Will use nukes"       NodeId="1" TreeName="RH Nuclear Blitz v1" />
+  
+  <!-- 1) Main band: always try to launch FIRST, then fall back to enabling steps -->
+  <Row NodeType="Priority"             NodeId="2" TreeName="RH Nuclear Blitz v1" JumpTo="4" />
+  
+  <!-- 1a) Instant attempt: if a legal target is in range right now, launch immediately -->
+  <Row NodeType="Operation Launch nuke" NodeId="3"  TreeName="RH Nuclear Blitz v1" />
+  
+  <!-- 1b) If not in range / not targetable yet: do enabling work in parallel until one fails too much -->
+  <Row NodeType="Concurrent"           NodeId="4"  TreeName="RH Nuclear Blitz v1" JumpTo="13" />
+    <!-- Swap to a higher-value or reachable target ASAP -->
+    <Row NodeType="Operation Change Target" NodeId="5"  TreeName="RH Nuclear Blitz v1" />
+    <!-- Rush delivery systems into range; always keep moving -->
+    <Row NodeType="Operation Move"          NodeId="6"  TreeName="RH Nuclear Blitz v1" />
+    <!-- Grab the minimum units needed to make the operation “ready”; steal if necessary -->
+    <Row NodeType="Recruit Units"           NodeId="7"  TreeName="RH Nuclear Blitz v1" />
+    <!-- Don’t let other ops pull our nukers away while we’re arming the shot -->
+    <Row NodeType="Lock Units"              NodeId="8"  TreeName="RH Nuclear Blitz v1" />
+  
+  <!-- 2) Second-strike chain: immediately find a fresh target and fire again -->
+  <Row NodeType="Sequence"               NodeId="9"  TreeName="RH Nuclear Blitz v1" JumpTo="13" />
+  <Row NodeType="Operation Change Target" NodeId="10"  TreeName="RH Nuclear Blitz v1" />
+  <Row NodeType="Operation Move"          NodeId="11"  TreeName="RH Nuclear Blitz v1" />
+  <Row NodeType="Operation Launch nuke"   NodeId="12" TreeName="RH Nuclear Blitz v1" />
+</BehaviorTreeNodes>
+
+
+
+<TreeData>
+
+  <!-- 0) Sequence gate: no special data needed; JumpTo=24 exits the blitz band if the gate fails -->
+
+  <!-- 1) Will use nukes: decision node, no data required -->
+
+  <!-- 2) Priority: OR node, no data rows needed -->
+
+  <!-- 1) Operation Launch nuke — first shot -->
+  <Row DefnId="0" NodeId="3" TreeName="RH Nuclear Blitz v1" DefaultData="true" />
+  <!-- Target Units = true (allows unit stacks as valid targets, not just cities/tiles) -->
+
+  <!-- 2) Concurrent (enabling band) -->
+  <Row DefnId="0" NodeId="4" TreeName="RH Nuclear Blitz v1" DefaultData="2"    />
+  <!-- Max Failures = 2 (bail out if two children hard fail; keeps the band from spinning) -->
+  <Row DefnId="1" NodeId="4" TreeName="RH Nuclear Blitz v1" DefaultData="false" />
+  <!-- Exit on Success = false (keep all enabling work running until the Priority above succeeds) -->
+
+  <!-- 3) Operation Change Target — be extremely aggressive swapping targets -->
+  <Row DefnId="0" NodeId="5" TreeName="RH Nuclear Blitz v1" DefaultData="-50"  />
+  <!-- Backup Amount  = -50 (big negative to quickly abandon weak/blocked targets) -->
+  <Row DefnId="1" NodeId="5" TreeName="RH Nuclear Blitz v1" DefaultData="-100" />
+  <!-- Failure Amount = -100 (heavy penalty on failed target, forces quick swap) -->
+  <Row DefnId="2" NodeId="5" TreeName="RH Nuclear Blitz v1" DefaultData="false" />
+  <!-- Fail on Invalid Team = false (don’t kill the band if target team flips invalid; just re-pick) -->
+  <Row DefnId="4" NodeId="5" TreeName="RH Nuclear Blitz v1" DefaultData="true" />
+  <!-- Always Swap = true (don’t cling to old targets) -->
+
+  <!-- 4) Operation Move — rush into launch range; keep moving every tick -->
+  <Row DefnId="0" NodeId="6" TreeName="RH Nuclear Blitz v1" DefaultData="1" />
+  <!-- Move To (enum) = 1 (standard “toward goal/target”) -->
+  <Row DefnId="1" NodeId="6" TreeName="RH Nuclear Blitz v1" DefaultData="2" />
+  <!-- Range to goal = 2 (close the last tiles; bombers/subs typically need just enough to enter launch range) -->
+  <Row DefnId="2" NodeId="6" TreeName="RH Nuclear Blitz v1" DefaultData="true" />
+  <!-- Validate new units = true (keep formation coherent when units join mid-march) -->
+  <Row DefnId="3" NodeId="6" TreeName="RH Nuclear Blitz v1" DefaultData="1" />
+  <!-- Unit distance = 1 (tight spacing to avoid stragglers before launch) -->
+  <Row DefnId="5" NodeId="6" TreeName="RH Nuclear Blitz v1" DefaultData="true" />
+  <!-- AlwaysRunning = true (movement never idles while enabling) -->
+  <Row DefnId="6" NodeId="6" TreeName="RH Nuclear Blitz v1" DefaultData="false" />
+  <!-- Can Explore = false (no detours; beeline to goal) -->
+
+  <!-- 5) Recruit Units — minimal + ruthless; just enough to flip “ready”, steal if needed -->
+  <Row DefnId="0" NodeId="7" TreeName="RH Nuclear Blitz v1" DefaultData="true"  />
+  <!-- Already in progress = true (resume/start immediately) -->
+  <Row DefnId="2" NodeId="7" TreeName="RH Nuclear Blitz v1" DefaultData="-1"    />
+  <!-- Recruit Range = -1 (global: pull from anywhere) -->
+  <Row DefnId="3" NodeId="7" TreeName="RH Nuclear Blitz v1" DefaultData="true"  />
+  <!-- Allow creation = true (spawn a seed/formation if needed) -->
+  <Row DefnId="5" NodeId="7" TreeName="RH Nuclear Blitz v1" DefaultData="5"     />
+  <!-- Time Limit = 3 turns (don’t waste time recruiting) -->
+  <Row DefnId="6" NodeId="7" TreeName="RH Nuclear Blitz v1" DefaultData="true"  />
+  <!-- Allow Stealing = true (yank key units from other ops) -->
+  <Row DefnId="7" NodeId="7" TreeName="RH Nuclear Blitz v1" DefaultData="false"  />
+  <!-- Allow Levying = true (if your ruleset/mod makes this meaningful, it speeds readiness) -->
+
+  <!-- 6) Lock Units — keep our nukers from being stolen while we set up the shot -->
+  <Row DefnId="0" NodeId="8" TreeName="RH Nuclear Blitz v1" DefaultData="true" />
+  <!-- Lock Units = true -->
+  <Row DefnId="1" NodeId="8" TreeName="RH Nuclear Blitz v1" DefaultData="true" />
+  <!-- Signal Readiness = true (lets siblings know we’re in the strike phase) -->
+
+  <!-- 7) Second-strike sequence: retarget → move (if needed) → launch again -->
+  <!-- (No Sequence data needed; JumpTo=24 exits the blitz band on failure) -->
+
+  <!-- 8) Operation Change Target — force a new target for the second strike -->
+  <Row DefnId="0" NodeId="10" TreeName="RH Nuclear Blitz v1" DefaultData="-50"  />
+  <!-- Backup Amount  = -50 -->
+  <Row DefnId="1" NodeId="10" TreeName="RH Nuclear Blitz v1" DefaultData="-100" />
+  <!-- Failure Amount = -100 -->
+  <Row DefnId="2" NodeId="10" TreeName="RH Nuclear Blitz v1" DefaultData="false" />
+  <!-- Fail on Invalid Team = false -->
+  <Row DefnId="4" NodeId="10" TreeName="RH Nuclear Blitz v1" DefaultData="true" />
+  <!-- Always Swap = true -->
+
+  <!-- 9) Operation Move — same “rush to range” profile as the first band -->
+  <Row DefnId="0" NodeId="11" TreeName="RH Nuclear Blitz v1" DefaultData="1" />
+  <Row DefnId="1" NodeId="11" TreeName="RH Nuclear Blitz v1" DefaultData="2" />
+  <Row DefnId="2" NodeId="11" TreeName="RH Nuclear Blitz v1" DefaultData="true" />
+  <Row DefnId="3" NodeId="11" TreeName="RH Nuclear Blitz v1" DefaultData="1" />
+  <Row DefnId="5" NodeId="11" TreeName="RH Nuclear Blitz v1" DefaultData="true" />
+  <Row DefnId="6" NodeId="11" TreeName="RH Nuclear Blitz v1" DefaultData="false" />
+
+  <!-- 10) Operation Launch nuke — second shot -->
+  <Row DefnId="0" NodeId="12" TreeName="RH Nuclear Blitz v1" DefaultData="true" />
+  <!-- Target Units = true -->
+</TreeData>
+
+
+</GameInfo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

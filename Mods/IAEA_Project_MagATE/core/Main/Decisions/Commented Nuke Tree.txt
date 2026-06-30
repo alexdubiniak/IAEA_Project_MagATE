@@ -1,0 +1,131 @@
+
+
+<!--
+<BehaviorTreeNodes>
+    <Delete TreeName="RH Nuclear Assault 2 Test" />
+
+    <Row NodeType="Sequence" NodeId="0" TreeName="RH Nuclear Assault 2 Test" JumpTo="20" />
+    <Row NodeType="Decode Trigger" NodeId="1" TreeName="RH Nuclear Assault 2 Test" />
+    <Row NodeType="Operation Defend Units" NodeId="2" TreeName="RH Nuclear Assault 2 Test" />
+
+    <Row NodeType="Concurrent" NodeId="3" TreeName="RH Nuclear Assault 2 Test" JumpTo="20" />
+    <Row NodeType="Will use nukes" NodeId="4" TreeName="RH Nuclear Assault 2 Test" />
+
+    <Row NodeType="Sequence" NodeId="5" TreeName="RH Nuclear Assault 2 Test" JumpTo="20" />
+    <Row NodeType="Concurrent" NodeId="6" TreeName="RH Nuclear Assault 2 Test" JumpTo="10" />
+    <Row NodeType="Contract Manager Decorator" NodeId="7" TreeName="RH Nuclear Assault 2 Test" JumpTo="9" />
+    <Row NodeType="Recruit Units" NodeId="8" TreeName="RH Nuclear Assault 2 Test" />
+    <Row NodeType="Operation Defend Units" NodeId="9" TreeName="RH Nuclear Assault 2 Test" />
+    <Row NodeType="Lock Units" NodeId="10" TreeName="RH Nuclear Assault 2 Test" />
+
+    <Row NodeType="Concurrent" NodeId="11" TreeName="RH Nuclear Assault 2 Test" JumpTo="20" />
+    <Row NodeType="Operation Defend Units" NodeId="12" TreeName="RH Nuclear Assault 2 Test" />
+    <Row NodeType="Operation Change Target" NodeId="13" TreeName="RH Nuclear Assault 2 Test" />
+    <Row NodeType="Recruit Units" NodeId="14" TreeName="RH Nuclear Assault 2 Test" />
+    <Row NodeType="Operation Move" NodeId="15" TreeName="RH Nuclear Assault 2 Test" />
+    <Row NodeType="Operation Launch nuke" NodeId="16" TreeName="RH Nuclear Assault 2 Test" />
+
+    <!-- Second Nuke -->
+    <Row NodeType="Operation Change Target" NodeId="17" TreeName="RH Nuclear Assault 2 Test" />
+    <Row NodeType="Operation Move" NodeId="18" TreeName="RH Nuclear Assault 2 Test" />
+    <Row NodeType="Operation Launch nuke" NodeId="19" TreeName="RH Nuclear Assault 2 Test" />
+</BehaviorTreeNodes>
+
+<TreeData>
+    <Delete TreeName="RH Nuclear Assault 2 Test" />
+
+    <!-- Decode Trigger -->
+    <Row DefnId="0" NodeId="1" TreeName="RH Nuclear Assault 2 Test" Tag="Unused" />
+    <Row DefnId="1" NodeId="1" TreeName="RH Nuclear Assault 2 Test" />
+    <Row DefnId="2" NodeId="1" TreeName="RH Nuclear Assault 2 Test" />
+    <Row DefnId="3" NodeId="1" TreeName="RH Nuclear Assault 2 Test" />
+    <Row DefnId="4" NodeId="1" TreeName="RH Nuclear Assault 2 Test" />
+    <Row DefnId="5" NodeId="1" TreeName="RH Nuclear Assault 2 Test" />
+    <Row DefnId="6" NodeId="1" TreeName="RH Nuclear Assault 2 Test" />
+    <Row DefnId="7" NodeId="1" TreeName="RH Nuclear Assault 2 Test" />
+    <Row DefnId="8" NodeId="1" TreeName="RH Nuclear Assault 2 Test" Tag="Present Value" />
+
+    <!-- Operation Defend Units -->
+    <Row DefnId="0" NodeId="2" TreeName="RH Nuclear Assault 2 Test" DefaultData="0" />
+    <Row DefnId="1" NodeId="2" TreeName="RH Nuclear Assault 2 Test" DefaultData="false" />
+
+    <!-- Concurrent -->
+    <Row DefnId="0" NodeId="3" TreeName="RH Nuclear Assault 2 Test" DefaultData="4" />
+
+    <!-- Concurrent 6 -->
+    <Row DefnId="0" NodeId="6" TreeName="RH Nuclear Assault 2 Test" DefaultData="3" />
+
+    <!-- Contract Manager Decorator -->
+    <Row DefnId="0" NodeId="7" TreeName="RH Nuclear Assault 2 Test" Tag="Initial Recruits" />
+    <Row DefnId="1" NodeId="7" TreeName="RH Nuclear Assault 2 Test" />
+    <Row DefnId="2" NodeId="7" TreeName="RH Nuclear Assault 2 Test" DefaultData="8" />
+    <Row DefnId="3" NodeId="7" TreeName="RH Nuclear Assault 2 Test" DefaultData="false" />
+
+    <!-- Recruit Units 1 -->
+    <Row DefnId="0" NodeId="8" TreeName="RH Nuclear Assault 2 Test" DefaultData="false" />
+    <Row DefnId="1" NodeId="8" TreeName="RH Nuclear Assault 2 Test" DefaultData="100" Tag="Initial Recruits" />
+    <Row DefnId="2" NodeId="8" TreeName="RH Nuclear Assault 2 Test" DefaultData="-1" />
+    <Row DefnId="3" NodeId="8" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+    <Row DefnId="4" NodeId="8" TreeName="RH Nuclear Assault 2 Test" Tag="Present Value" />
+    <Row DefnId="5" NodeId="8" TreeName="RH Nuclear Assault 2 Test" DefaultData="8" />
+    <Row DefnId="6" NodeId="8" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+
+    <!-- Operation Defend Units -->
+    <Row DefnId="0" NodeId="9" TreeName="RH Nuclear Assault 2 Test" DefaultData="0" />
+    <Row DefnId="1" NodeId="9" TreeName="RH Nuclear Assault 2 Test" DefaultData="false" />
+
+    <!-- Lock Units -->
+    <Row DefnId="0" NodeId="10" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+    <Row DefnId="1" NodeId="10" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+
+    <!-- Concurrent 11 -->
+    <Row DefnId="0" NodeId="11" TreeName="RH Nuclear Assault 2 Test" DefaultData="3" />
+    <Row DefnId="1" NodeId="11" TreeName="RH Nuclear Assault 2 Test" DefaultData="false" />
+
+    <!-- Operation Defend Units -->
+    <Row DefnId="0" NodeId="12" TreeName="RH Nuclear Assault 2 Test" DefaultData="0" />
+    <Row DefnId="1" NodeId="12" TreeName="RH Nuclear Assault 2 Test" DefaultData="false" />
+
+    <!-- Operation Change Target -->
+    <Row DefnId="0" NodeId="13" TreeName="RH Nuclear Assault 2 Test" DefaultData="0" />
+    <Row DefnId="1" NodeId="13" TreeName="RH Nuclear Assault 2 Test" DefaultData="0" />
+    <Row DefnId="4" NodeId="13" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+
+    <!-- Recruit Units 2 -->
+    <Row DefnId="0" NodeId="14" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+    <Row DefnId="2" NodeId="14" TreeName="RH Nuclear Assault 2 Test" DefaultData="-1" />
+    <Row DefnId="3" NodeId="14" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+    <Row DefnId="4" NodeId="14" TreeName="RH Nuclear Assault 2 Test" Tag="Present Value" />
+    <Row DefnId="5" NodeId="14" TreeName="RH Nuclear Assault 2 Test" DefaultData="9" />
+    <Row DefnId="6" NodeId="14" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+
+    <!-- Operation Move -->
+    <Row DefnId="0" NodeId="15" TreeName="RH Nuclear Assault 2 Test" DefaultData="1" />
+    <Row DefnId="1" NodeId="15" TreeName="RH Nuclear Assault 2 Test" DefaultData="4" />
+    <Row DefnId="2" NodeId="15" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+    <Row DefnId="3" NodeId="15" TreeName="RH Nuclear Assault 2 Test" DefaultData="2" />
+    <Row DefnId="5" NodeId="15" TreeName="RH Nuclear Assault 2 Test" DefaultData="false" />
+    <Row DefnId="6" NodeId="15" TreeName="RH Nuclear Assault 2 Test" DefaultData="false" />
+
+    <!-- Launch Nuke 1 -->
+    <Row DefnId="0" NodeId="16" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+
+    <!-- Operation Change Target 2 -->
+    <Row DefnId="0" NodeId="17" TreeName="RH Nuclear Assault 2 Test" DefaultData="0" />
+    <Row DefnId="1" NodeId="17" TreeName="RH Nuclear Assault 2 Test" DefaultData="0" />
+    <Row DefnId="2" NodeId="17" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+    <Row DefnId="4" NodeId="17" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+
+    <!-- Operation Move 2 -->
+    <Row DefnId="0" NodeId="18" TreeName="RH Nuclear Assault 2 Test" DefaultData="1" />
+    <Row DefnId="1" NodeId="18" TreeName="RH Nuclear Assault 2 Test" DefaultData="4" />
+    <Row DefnId="2" NodeId="18" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+    <Row DefnId="3" NodeId="18" TreeName="RH Nuclear Assault 2 Test" DefaultData="2" />
+    <Row DefnId="5" NodeId="18" TreeName="RH Nuclear Assault 2 Test" DefaultData="false" />
+    <Row DefnId="6" NodeId="18" TreeName="RH Nuclear Assault 2 Test" DefaultData="false" />
+
+    <!-- Launch Nuke 2 -->
+    <Row DefnId="0" NodeId="19" TreeName="RH Nuclear Assault 2 Test" DefaultData="true" />
+</TreeData>
+
+
